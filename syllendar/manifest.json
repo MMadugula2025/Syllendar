@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Syllendar",
+  "version": "0.2.1",
+  "description": "Turn a class syllabus into calendar events.",
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "permissions": [
+    "storage",
+    "identity"
+  ],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "https://www.googleapis.com/*",
+    "https://*.supabase.co/*"
+  ],
+  "oauth2": {
+    "client_id": "217004742962-g6n58qddon82on9d1j81r4tiuri8nv9n.apps.googleusercontent.com",
+    "scopes": [
+      "openid",
+      "https://www.googleapis.com/auth/calendar.events.owned"
+    ]
+  },
+  "action": {
+    "default_title": "Open Syllendar"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAlyo7ZFdAP/PbohBpWFvzzXYpsCUnsBmmck5Zp66QFGic7KQ1c1V3YYHf+hqAfk/tvo7u41ZAqiuI6r8Y9aHFAOp1DbnCQAfRlI26iQ8xWT0A9XaG1yi0F6zg4sPXQflxnXJywyMxXhnaBGNswB551fWk6gOMOnz1dY32JxTEkxby+KZ6tFp9FNokQ4sEOUtkIEndgwiH9WhHwSU0xCynEJovli3UUeenbCV4UGr8wq9rNC9qiDSp25/WLUtICSr73Kl1i6mdiVKur1RnIjATsP45CptQk39jE2iG8kkoRqOwXRJdcRYVtW+Wl1BU0qG2Hz11ufKhPnN8qkqCzlUthQIDAQAB"
+}

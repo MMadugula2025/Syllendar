@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Syllendar</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <img src="icons/128.png" alt="" width="56" height="56">
+      <div>
+        <h1>Syllendar</h1>
+        <p>Every exam in your syllabus, on your calendar.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="devBox" class="card" hidden>
+      <h2>Developer testing only</h2>
+      <p class="hint">Goes away once SERVER_URL is set in config.js.</p>
+      <input id="apiKey" type="password" placeholder="Gemini API key" autocomplete="off">
+    </section>
+
+    <section class="card">
+      <h2>Add your syllabus</h2>
+      <label id="drop" class="drop">
+        <input id="file" type="file" accept="application/pdf">
+        <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
+          <path d="M32 16C25 10 15 10 8 13v36c7-3 17-3 24 3 7-6 17-6 24-3V13c-7-3-17-3-24 3z"/>
+          <path d="M32 16v36M14 22c4-1 8-1 12 1M14 30c4-1 8-1 12 1M38 23c4-2 8-2 12-1M38 31c4-2 8-2 12-1"/>
+        </svg>
+        <strong id="fileName">Drop your syllabus PDF here</strong>
+        <span class="hint">or click to choose a file</span>
+      </label>
+      <div class="actions">
+        <label class="term">Term <input id="term" type="text" placeholder="Spring 2027" maxlength="40"></label>
+        <button id="extract" class="primary">Find my dates</button>
+      </div>
+      <p id="status" role="status"></p>
+    </section>
+
+    <section id="review" class="card ledger" hidden>
+      <h2>Check each date against your syllabus</h2>
+      <p class="hint">Leave the time empty for an all-day event. Rows without a date are skipped.</p>
+      <ol id="rows"></ol>
+      <button id="addRow" class="quiet">Add a date</button>
+      <div class="actions">
+        <label><input id="remind" type="checkbox" checked> Remind me 1 day before</label>
+        <span class="buttons">
+          <button id="download" class="secondary">Download for Apple Calendar</button>
+          <button id="google" class="primary">Add to Google Calendar</button>
+        </span>
+      </div>
+      <p id="result" role="status"></p>
+    </section>
+  </main>
+
+  <template id="rowTemplate">
+    <li>
+      <div class="tile" aria-hidden="true"><span class="month"></span><span class="day"></span></div>
+      <div class="fields">
+        <div class="top">
+          <input data-name="include" type="checkbox" checked aria-label="Include">
+          <input data-name="title" type="text" aria-label="Title" placeholder="Exam name">
+        </div>
+        <div class="when">
+          <label>Date <input data-name="date" type="date"></label>
+          <label>Start <input data-name="start_time" type="time"></label>
+          <label>End <input data-name="end_time" type="time"></label>
+        </div>
+        <p class="quote"></p>
+      </div>
+      <button type="button" class="trash" title="Remove this date">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>
+        </svg>
+      </button>
+    </li>
+  </template>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+@font-face { font-family: Crimson; src: url(fonts/CrimsonText-Regular.ttf); }
+@font-face { font-family: Crimson; font-weight: 600; src: url(fonts/CrimsonText-SemiBold.ttf); }
+@font-face { font-family: InterUI; src: url(fonts/Inter-Regular.otf); }
+@font-face { font-family: InterUI; font-weight: 600; src: url(fonts/Inter-SemiBold.otf); }
+
+/* Library at night: navy binding, banker's-lamp green, brass, ruled paper */
+:root {
+  --navy: #14213d; --green: #1f5443; --brass: #c29b57; --margin: #a8433a;
+  --paper: #eef0ea; --sheet: #fdfdf9; --rule: #dbe2e8; --ink: #1c2433; --muted: #56617a;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font: 15px/1.55 InterUI, system-ui, sans-serif; color: var(--ink); background: var(--paper); }
+.wrap { max-width: 800px; margin: 0 auto; padding: 0 20px; }
+
+header { background: var(--navy); color: #f5f3ea; border-bottom: 5px double var(--brass); padding: 30px 0 26px; }
+header .wrap { display: flex; gap: 18px; align-items: center; }
+h1 { font: 600 44px/1 Crimson, serif; margin: 0; }
+header p { margin: 4px 0 0; font: 19px Crimson, serif; color: #d9d4c3; }
+h2 { font: 600 25px/1.2 Crimson, serif; margin: 0 0 6px; color: var(--navy); }
+.hint { color: var(--muted); margin: 2px 0 12px; font-size: 13.5px; }
+
+.card { background: var(--sheet); border: 1px solid #cfd5cc; border-radius: 4px; padding: 24px; margin: 24px auto;
+        box-shadow: 0 1px 0 #fff inset, 0 10px 24px -18px #14213d; }
+
+.drop { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 30px;
+        margin: 12px 0 18px; border: 2px dashed #9aa89f; border-radius: 4px; cursor: pointer; text-align: center;
+        transition: background .2s, border-color .2s; }
+.drop input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.drop svg { fill: none; stroke: var(--green); stroke-width: 2; stroke-linecap: round; transition: transform .25s; }
+.drop strong { font: 600 21px Crimson, serif; overflow-wrap: anywhere; }
+.drop .hint { margin: 0; }
+.drop:hover, .drop.over, .drop:focus-within { background: #eef5f0; border-color: var(--green); }
+.drop:hover svg, .drop.over svg { transform: translateY(-4px) scale(1.08); }
+.drop.chosen { border-style: solid; border-color: var(--green); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; margin-top: 16px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+input { font: inherit; color: inherit; }
+input[type=text], input[type=password], input[type=date], input[type=time] {
+  background: transparent; border: 0; border-bottom: 1.5px solid #aab4c2; padding: 4px 2px; transition: border-color .2s; }
+input[type=text]:focus, input[type=password]:focus, input[type=date]:focus, input[type=time]:focus { border-color: var(--green); }
+input[type=checkbox] { accent-color: var(--green); width: 17px; height: 17px; vertical-align: -3px; }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
+
+/* A brass highlighter wipes across buttons on hover */
+button { font: 600 14px InterUI, sans-serif; padding: 11px 20px; border-radius: 3px; cursor: pointer;
+         border: 1.5px solid var(--green); background-size: 220% 100%; background-position: 100% 0;
+         transition: background-position .35s, transform .12s, box-shadow .2s, color .2s; }
+button.primary { color: #fff; background-image: linear-gradient(105deg, #14213d 50%, var(--green) 50%); }
+button.secondary, button.quiet { color: var(--navy); background-image: linear-gradient(105deg, #f0dfb8 50%, transparent 50%); background-color: transparent; }
+button.quiet { border-style: dashed; margin-top: 12px; }
+button:hover:enabled { background-position: 0 0; transform: translateY(-2px); box-shadow: 0 6px 0 -2px var(--brass); }
+button:active:enabled { transform: translateY(1px); box-shadow: none; }
+button:disabled { opacity: .6; cursor: progress; }
+
+#status, #result { margin: 12px 0 0; min-height: 1.5em; font-weight: 600; color: var(--green); }
+.error { color: var(--margin) !important; }
+.busy::after { content: ""; display: block; height: 3px; margin-top: 8px; background: var(--brass);
+               animation: underline 1.6s ease-in-out infinite; }
+@keyframes underline { 0% { width: 0; } 70%, 100% { width: 100%; } }
+
+/* The review list is a ruled notebook page */
+.ledger { padding-left: 58px; position: relative; }
+.ledger::before { content: ""; position: absolute; top: 0; bottom: 0; left: 38px; width: 2px; background: #dca59f; }
+ol { list-style: none; margin: 0; padding: 0; }
+li { display: flex; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--rule); animation: settle .4s both; }
+@keyframes settle { from { opacity: 0; transform: translateX(-14px); } }
+.tile { flex: none; width: 64px; height: 70px; border: 1px solid #c5ccd6; border-radius: 4px; background: #fff;
+        text-align: center; overflow: hidden; box-shadow: 2px 3px 0 var(--rule); }
+.tile .month { display: block; background: var(--margin); color: #fff; font-size: 12px; font-weight: 600; min-height: 21px; padding-top: 1px; }
+.tile .day { display: block; font: 600 31px/1.45 Crimson, serif; color: var(--navy); }
+.tile.flip { animation: flip .35s; }
+@keyframes flip { 50% { transform: rotateX(90deg); } }
+.fields { flex: 1; min-width: 0; }
+.top { display: flex; gap: 10px; align-items: center; }
+.top input[type=text] { flex: 1; min-width: 0; font: 600 20px Crimson, serif; }
+.when { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 6px; color: var(--muted); font-size: 13px; }
+.quote { margin: 8px 0 0; font: 16px/1.4 Crimson, serif; color: var(--muted); }
+li:has([data-name=include]:not(:checked)) { opacity: .45; }
+button.trash { flex: none; align-self: flex-start; display: grid; place-items: center; width: 38px; height: 38px;
+               padding: 0; border-color: transparent; background: transparent; color: var(--muted); }
+.trash svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+button.trash:hover:enabled { color: #fff; background: var(--margin); box-shadow: 0 5px 0 -2px var(--brass); }
+
+@media (max-width: 560px) { .ledger { padding-left: 24px; } .ledger::before { left: 10px; } li { flex-direction: column; position: relative; } button.trash { position: absolute; top: 16px; right: 0; } }
+@media (prefers-reduced-motion: reduce) { *, *::after { animation: none !important; transition: none !important; } }
